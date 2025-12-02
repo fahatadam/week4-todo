@@ -9,6 +9,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeIcon = document.getElementById('theme-icon');
     const body = document.body;
 
+    // Load from LocalStorage
+    let todos = JSON.parse(localStorage.getItem('todos'));
+
+    function saveToLocalStorage() {
+        localStorage.setItem('todos', JSON.stringify(todos));
+    }
+
+
     // --- THEME HANDLING ---
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
@@ -46,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="check-circle"></div>
                 <span class="todo-text">${todo.text}</span>
                 <button class="delete-btn">
-                    <img src="./images/icon-cross.svg" alt="delete">
+                    <img src="./src/assets/icon/icon-cross.svg" alt="delete">
                 </button>
             `;
             
@@ -58,6 +66,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
         itemsLeftSpan.innerText = `${activeCount} items left`;
     }
+
+    // ADD & DELETE & CHECK 
+    todoInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && todoInput.value.trim() !== '') {
+            todos.push({ text: todoInput.value.trim(), completed: false });
+            todoInput.value = '';
+            saveToLocalStorage();
+            renderTodos(getCurrentFilter());
+        }
+    });
+
+    todoList.addEventListener('click', (e) => {
+        const li = e.target.closest('li');
+        if (!li) return;
+        const index = parseInt(li.dataset.index);
+
+        // Toggle Complete
+        if (e.target.classList.contains('check-circle') || e.target.classList.contains('todo-text')) {
+            todos[index].completed = !todos[index].completed;
+            saveToLocalStorage();
+            renderTodos(getCurrentFilter());
+        }
+
+        // Delete
+        if (e.target.closest('.delete-btn')) {
+            todos.splice(index, 1);
+            saveToLocalStorage();
+            renderTodos(getCurrentFilter());
+        }
+    });
+
+    clearCompletedBtn.addEventListener('click', () => {
+        todos = todos.filter(t => !t.completed);
+        saveToLocalStorage();
+        renderTodos(getCurrentFilter());
+    });
+
+    // FILTERS
+    function getCurrentFilter() {
+        const activeBtn = document.querySelector('.desktop-filters .active');
+        return activeBtn ? activeBtn.dataset.filter : 'all';
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            const type = btn.dataset.filter;
+            document.querySelectorAll(`[data-filter="${type}"]`).forEach(b => b.classList.add('active'));
+            renderTodos(type);
+        });
+    });
 
      // DRAG AND DROP LOGIC 
     function addDragEvents(item) {
