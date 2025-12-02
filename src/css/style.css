@@ -1,0 +1,67 @@
+:root {
+  --bright-blue: hsl(220, 98%, 61%);
+  --check-bg: linear-gradient(135deg, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+  
+  /* Light Theme Variables */
+  --bg-body: hsl(0, 0%, 98%);
+  --bg-card: hsl(0, 0%, 100%);
+  --text-main: hsl(235, 19%, 35%);
+  --text-light: hsl(236, 9%, 61%);
+  --border-color: hsl(233, 11%, 84%);
+  --placeholder-color: hsl(236, 9%, 61%);
+}
+
+body.dark-theme {
+  /* Dark Theme Variables */
+  --bg-body: hsl(235, 21%, 11%);
+  --bg-card: hsl(235, 24%, 19%);
+  --text-main: hsl(234, 39%, 85%);
+  --text-light: hsl(234, 11%, 52%);
+  --border-color: hsl(237, 14%, 26%);
+  --placeholder-color: hsl(234, 11%, 52%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 18px;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  transition: background-color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* DYNAMIC BACKGROUND IMAGE LOGIC */
+
+/* Default: Mobile Light */
+.bg-header {
+  height: 200px;
+  background-image: url('../assets/images/bg-mobile-light.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: absolute;
+  top: 0; left: 0; width: 100%;
+  z-index: -1;
+  transition: background-image 0.3s ease;
+}
+
+/* Mobile Dark */
+body.dark-theme .bg-header {
+  background-image: url('../assets/images/bg-mobile-dark.jpg');
+}
+
+/* Desktop Light */
+@media (min-width: 600px) {
+  .bg-header {
+    background-image: url('../assets/images/bg-desktop-light.jpg');
+    height: 300px;
+  }
+}
+
+/* Desktop Dark */
+@media (min-width: 600px) {
+  body.dark-theme .bg-header {
+    background-image: url('../assets/images/bg-desktop-dark.jpg');
+  }
+}
